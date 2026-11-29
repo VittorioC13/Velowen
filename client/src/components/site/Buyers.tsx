@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useCallback, useRef, useState } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { Globe } from "@/components/site/Globe";
 import { Badge } from "@/components/site/Badge";
 import { BookButton } from "@/components/site/Nav";
@@ -110,8 +110,10 @@ export function Buyers() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const position = useTransform(scrollYProgress, toPosition);
+  // The text follows the globe's eased position (reported by Globe), not the
+  // raw scroll, so the title and the highlighted country always agree
   const [active, setActive] = useState(0);
-  useMotionValueEvent(position, "change", (v) => setActive(Math.round(v)));
+  const onPosition = useCallback((v: number) => setActive(Math.round(v)), []);
   const m = markets[active];
 
   // Rail click: scroll to where that country is centred
@@ -143,14 +145,14 @@ export function Buyers() {
             </div>
 
             <div className="mt-8 lg:mt-auto">
-              <div className="min-h-[124px] md:min-h-[190px]">
-                <AnimatePresence mode="wait" initial={false}>
+              <div className="min-h-[150px] md:min-h-[214px]">
+                {/* Keyed fade-in, no exit wait: a fast scroll can change the country
+                    mid-animation without the text getting stuck on an old one */}
                   <motion.div
                     key={m.id}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.35, ease }}
+                    transition={{ duration: 0.3, ease }}
                   >
                     <h2 className="flex items-center gap-4 font-serif text-[48px] font-normal leading-none tracking-[-0.03em] text-ink md:text-[80px]">
                       <Flag code={m.flag} className="h-[20px] w-[30px] shrink-0 shadow-[0_0_0_1px_rgba(20,20,19,0.08)] md:h-[26px] md:w-[39px]" />
@@ -160,7 +162,7 @@ export function Buyers() {
                       {m.focus}
                     </p>
                   </motion.div>
-                </AnimatePresence>
+                
               </div>
               <BookButton className="mt-5 h-11 px-6 text-[16px] md:mt-6">Buy data for your market</BookButton>
             </div>
@@ -184,13 +186,13 @@ export function Buyers() {
 
           {/* Mobile: globe sits under the text */}
           <div className="relative min-h-0 flex-1 lg:hidden">
-            <Globe markets={markets} position={position} className="absolute inset-0" />
+            <Globe markets={markets} position={position} onPosition={onPosition} className="absolute inset-0" />
           </div>
         </div>
         {/* Desktop: globe runs to the viewport's right edge, cropped like a
             horizon. The canvas covers only what's on screen. */}
         <div className="absolute inset-y-0 left-[38%] right-0 hidden lg:block">
-          <Globe markets={markets} position={position} className="absolute inset-0" />
+          <Globe markets={markets} position={position} onPosition={onPosition} className="absolute inset-0" />
         </div>
       </div>
     </section>

@@ -56,12 +56,16 @@ function loadShapes() {
 export function Globe({
   markets,
   position,
+  onPosition,
   className = "",
 }: {
   markets: Market[];
   position: MotionValue<number>;
+  onPosition?: (p: number) => void;
   className?: string;
 }) {
+  const onPositionRef = useRef(onPosition);
+  onPositionRef.current = onPosition;
   const mapRef = useRef<HTMLCanvasElement>(null);
   const pinRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
@@ -163,6 +167,7 @@ export function Globe({
         el.dataset.active = inkAt(i) > 0.5 ? "true" : "false";
       });
       dirty = false;
+      onPositionRef.current?.(pos);
     };
 
     const tick = (now: number) => {
@@ -190,16 +195,21 @@ export function Globe({
 
     const io = new IntersectionObserver(
       ([e]) => {
+        const was = inView;
         inView = e.isIntersecting;
-        if (inView) {
+        if (inView && !was) {
+          // Coming back into view: jump straight to where the scroll is, rather
+          // than sweeping across the planet from wherever it was left
+          pos = position.get();
           loadShapes().then((s) => {
             shapes = s;
             draw();
           });
-          if (dirty || position.get() !== pos) wake();
+          draw();
         }
       },
-      { rootMargin: "200px 0px" },
+      // Start loading the map well before the section arrives
+      { rootMargin: "800px 0px" },
     );
     io.observe(canvas);
     const ro = new ResizeObserver(resize);
