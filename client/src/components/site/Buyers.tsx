@@ -34,6 +34,27 @@ function Flag({ code, className = "" }: { code: Market["flag"]; className?: stri
           <rect y="8" width="30" height="4" fill="#fecc00" />
         </svg>
       );
+    case "dk":
+      return (
+        <svg {...box}>
+          <rect width="30" height="20" fill="#c8102e" />
+          <rect x="9" width="3.5" height="20" fill="#fff" />
+          <rect y="8.25" width="30" height="3.5" fill="#fff" />
+        </svg>
+      );
+    case "sk":
+      return (
+        <svg {...box}>
+          <rect width="30" height="20" fill="#ee1c25" />
+          <rect width="30" height="13.33" fill="#0b4ea2" />
+          <rect width="30" height="6.67" fill="#fff" />
+          {/* Simplified coat of arms: red shield, white double cross, blue hills */}
+          <path d="M7 4.2h7.6v6.6c0 3-1.9 4.7-3.8 5.6-1.9-.9-3.8-2.6-3.8-5.6z" fill="#fff" />
+          <path d="M7.5 4.7h6.6v6.1c0 2.6-1.6 4.1-3.3 4.9-1.7-.8-3.3-2.3-3.3-4.9z" fill="#ee1c25" />
+          <path d="M10.4 6h.8v6.5h-.8z M8.9 7.4h3.8v.7H8.9z M8.5 9.1h4.6v.7H8.5z" fill="#fff" />
+          <path d="M7.9 13.2c.9-.9 1.9-.9 2.9 0 1-.9 2-.9 2.9 0-.6 1.1-1.6 1.9-2.9 2.5-1.3-.6-2.3-1.4-2.9-2.5z" fill="#0b4ea2" />
+        </svg>
+      );
     case "jp":
       return (
         <svg {...box}>
@@ -112,7 +133,7 @@ export function Buyers() {
       style={{ height: `${N * 85 + 15}vh` }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <div className="relative mx-auto flex h-full max-w-[1240px] flex-col lg:grid lg:grid-cols-[minmax(0,460px)_1fr]">
+        <div className="relative mx-auto flex h-full max-w-[1240px] flex-col lg:grid lg:grid-cols-[minmax(0,500px)_1fr]">
           <div className="relative z-10 flex flex-col px-5 pt-24 md:px-10 lg:pb-16 lg:pt-28">
             <div className="flex items-center gap-4">
               <Badge tint="sky">Buyers</Badge>
@@ -145,12 +166,12 @@ export function Buyers() {
             </div>
 
             {/* Country rail: fills with the scroll, click to jump */}
-            <div className="mt-8 grid grid-cols-5 gap-2 lg:mt-auto" role="tablist" aria-label="Buyer countries">
+            <div className="mt-8 flex gap-1.5 lg:mt-auto" role="tablist" aria-label="Buyer countries">
               {markets.map((c, i) => (
-                <button key={c.id} role="tab" aria-selected={i === active} onClick={() => jump(i)} className="group text-left">
+                <button key={c.id} role="tab" aria-selected={i === active} onClick={() => jump(i)} className="group flex-auto text-left">
                   <RailBar progress={scrollYProgress} index={i} />
                   <span
-                    className={`mt-2.5 block truncate text-[13px] transition-colors ${
+                    className={`mt-2.5 hidden whitespace-nowrap text-[12px] transition-colors sm:block ${
                       i === active ? "text-black/85" : "text-black/40 group-hover:text-black/70"
                     }`}
                   >

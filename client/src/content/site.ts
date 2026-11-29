@@ -96,7 +96,7 @@ export const nav = [
 export type Market = {
   id: string;
   name: string;
-  flag: "es" | "jp" | "de" | "se" | "cn";
+  flag: "es" | "jp" | "de" | "se" | "cn" | "dk" | "sk";
   focus: string;
   // Where the globe should centre: [longitude, latitude]
   center: [number, number];
@@ -105,7 +105,15 @@ export type Market = {
 export const markets: Market[] = [
   { id: "724", name: "Spain", flag: "es", focus: "Supermarket shelf replenishment", center: [-3.7, 40.2] },
   { id: "276", name: "Germany", flag: "de", focus: "Agriculture", center: [10.4, 51.1] },
-  { id: "752", name: "Sweden", flag: "se", focus: "General task families", center: [16.3, 62.5] },
+  { id: "703", name: "Slovakia", flag: "sk", focus: "Research collaboration with a top university", center: [19.7, 48.7] },
+  { id: "208", name: "Denmark", flag: "dk", focus: "Collaboration with a top research lab", center: [9.5, 56.1] },
+  {
+    id: "752",
+    name: "Sweden",
+    flag: "se",
+    focus: "Research paper with a top university professor at Chalmers University of Technology",
+    center: [16.3, 62.5],
+  },
   { id: "156", name: "China", flag: "cn", focus: "Semiconductor manufacturing, dental clinics", center: [104.2, 35.9] },
   { id: "392", name: "Japan", flag: "jp", focus: "Industrial and automobile repair", center: [138.3, 36.6] },
 ];
