@@ -305,66 +305,38 @@ function DentalEntry() {
   );
 }
 
+// Same treatment as Supporters: centered head, soft glow, glass logo card
 function Collaborators() {
   const [lead] = collaborators;
   return (
-    <section
-      id="collaborators"
-      className="scroll-mt-24 py-24 md:py-32"
-      style={{ background: "linear-gradient(180deg, #faf9f5 0%, #f0eee6 30%, #f0eee6 70%, #faf9f5 100%)" }}
-    >
-      <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 md:px-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+    <section id="collaborators" className="relative scroll-mt-24 overflow-hidden bg-ivory pb-24 pt-8 md:pb-32 md:pt-12">
+      <Glows>
+        <div
+          className="absolute left-1/2 top-[10%] h-[700px] w-[1100px] -translate-x-1/2"
+          style={{ background: "radial-gradient(closest-side, rgba(214,236,218,.5), rgba(214,236,218,.14) 55%, transparent)" }}
+        />
+      </Glows>
+      <div className="relative mx-auto max-w-[1120px] px-5 md:px-10">
         <Reveal>
           <SectionHead
-            align="left"
             badge="Collaborators"
+            tint="mint"
             title="Supported by the UK."
-            body={`Velowen works with ${lead.name}, the top government-backed hub in the UK.`}
+            body={`Velowen works with ${lead.name}, the UK's top government-backed hub.`}
           />
-          <div className="mt-8 flex flex-wrap gap-3">
-            <BookButton>Collaborate with us</BookButton>
-            <a
-              href={lead.href}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-9 items-center gap-1 rounded-full px-4 text-[15px] font-medium text-black/65 hover:text-black/85"
-            >
-              {lead.domain} <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-            </a>
-          </div>
         </Reveal>
-        <Reveal delay={0.1}>
-          <div className="relative border border-rule bg-white/70 [--bolt-bg:#fbfaf7]">
-            <span className="bolt left-0 top-0" />
-            <span className="bolt left-full top-0" />
-            <span className="bolt left-0 top-full" />
-            <span className="bolt left-full top-full" />
-            <div className="flex items-baseline justify-between border-b border-rule px-5 py-4 md:px-6">
-              <h3 className="text-[15px] font-medium text-black/85">Collaborators</h3>
-              <span className="text-[13px] text-black/45">{collaborators.length === 1 ? "1 partner" : `${collaborators.length} partners`}</span>
-            </div>
-            <ul>
-              {collaborators.map((c, i) => (
-                <li key={c.name} className={i ? "border-t border-rule" : ""}>
-                  <a
-                    href={c.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex flex-col items-center gap-8 px-6 py-12 text-center transition-colors hover:bg-white/60 md:py-14"
-                  >
-                    <img src={c.logo} alt={c.name} className="h-24 w-auto max-w-[300px] object-contain mix-blend-multiply md:h-28" draggable={false} />
-                    <div className="flex flex-col items-center gap-1.5">
-                      <span className="font-serif text-[20px] leading-7 text-black/85">{c.about}</span>
-                      <span className="text-[13px] text-black/45">{c.note}</span>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-[14px] text-black/45 transition-colors group-hover:text-black/75">
-                      {c.domain} <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <Reveal delay={0.1} className="mt-12 flex justify-center md:mt-14">
+          <a
+            href={lead.href}
+            target="_blank"
+            rel="noreferrer"
+            className="glass group flex w-full max-w-[520px] flex-col items-center rounded-[28px] px-8 pb-7 pt-12 transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            <img src={lead.logo} alt={lead.name} className="h-24 w-auto mix-blend-multiply md:h-28" draggable={false} />
+            <span className="mt-10 inline-flex items-center gap-1 text-[14px] text-black/45 transition-colors group-hover:text-black/75">
+              {lead.domain} <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+            </span>
+          </a>
         </Reveal>
       </div>
     </section>
