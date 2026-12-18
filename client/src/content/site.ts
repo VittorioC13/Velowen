@@ -52,6 +52,18 @@ export const spec10k: SpecRow[] = [
 
 export const backer = { name: "Spark Lab", href: "https://www.sparklab.city/" };
 
+// Organisations we work with. The first entry is featured on the home page.
+export const collaborators = [
+  {
+    name: "NORAH",
+    href: "https://norahhub.co.uk/",
+    domain: "norahhub.co.uk",
+    logo: "/logos/norah.webp",
+    about: "The top government-backed hub in the UK",
+    note: "Funded through the UKRI Robotics Adoption Hubs programme",
+  },
+];
+
 // Ant Group's ramp, month by month. Month 3 is a range and recurs.
 export const anchorCustomer = {
   name: "Ant Group",
